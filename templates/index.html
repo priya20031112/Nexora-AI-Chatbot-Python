@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexora AI | Your Smart Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">N</div>
+            <div>
+                <h2>Nexora <span>AI</span></h2>
+                <small>Your intelligent workspace</small>
+            </div>
+            <button class="close-btn" id="close-sidebar">×</button>
+        </div>
+
+        <button class="new-chat" id="new-chat">
+            <span>＋</span> New chat
+        </button>
+
+        <div class="section-title">YOUR CHATS</div>
+
+        <div class="history-list" id="history-list">
+            <p class="empty-history">Your conversations will appear here.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="powered-card">
+                <span>✦</span>
+                <div>
+                    <strong>AI Assistant</strong>
+                    <small>Powered by Gemini</small>
+                </div>
+            </div>
+
+            <button class="theme-row" id="theme-toggle">
+                <span id="theme-icon">☾</span>
+                <span id="theme-label">Dark appearance</span>
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="top-left">
+                <button class="menu-btn" id="menu-btn">☰</button>
+                <span class="mobile-brand">Nexora AI</span>
+            </div>
+
+            <div class="assistant-status">
+                <span class="online-dot"></span>
+                Gemini Assistant
+            </div>
+
+        </header>
+
+
+        <!-- Chat area -->
+        <section class="chat-area" id="chat-area">
+
+            <div class="welcome" id="welcome">
+
+                <div class="welcome-logo">N</div>
+
+                <p class="eyebrow">WELCOME TO NEXORA AI</p>
+
+                <h1>What would you like<br>
+                    <span>to explore today?</span>
+                </h1>
+
+                <p class="welcome-text">
+                    Ask questions, learn new things, write code,
+                    or turn your ideas into reality.
+                </p>
+
+                <div class="suggestions">
+
+                    <button class="suggestion"
+                        data-prompt="Explain Python programming with simple examples.">
+                        <span class="suggestion-icon purple">⌘</span>
+                        <strong>Learn something</strong>
+                        <small>Understand any topic easily</small>
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Give me five unique Python project ideas for beginners.">
+                        <span class="suggestion-icon blue">✧</span>
+                        <strong>Explore ideas</strong>
+                        <small>Discover creative possibilities</small>
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Help me prepare for a software developer interview.">
+                        <span class="suggestion-icon orange">↗</span>
+                        <strong>Prepare for interviews</strong>
+                        <small>Practice with useful questions</small>
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Write a Python program to check prime numbers and explain it.">
+                        <span class="suggestion-icon green">&lt;/&gt;</span>
+                        <strong>Build with code</strong>
+                        <small>Learn through programming</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+
+        <!-- Input area -->
+        <footer class="composer-area">
+
+            <form class="composer" id="chat-form">
+
+                <textarea
+                    id="user-input"
+                    rows="1"
+                    placeholder="Message Nexora AI..."
+                    aria-label="Your message"
+                    required
+                ></textarea>
+
+                <div class="composer-bottom">
+                    <span>Enter to send · Shift + Enter for a new line</span>
+
+                    <button type="button" id="stop-btn" class="stop-btn" hidden>
+                        ■
+                    </button>
+
+                    <button type="submit" id="send-btn" class="send-btn">
+                        ↑
+                    </button>
+                </div>
+
+            </form>
+
+            <p class="footer-note">
+                Nexora AI can make mistakes. Verify important information.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', path='js/script.js') }}" defer></script>
+
+</body>
+</html>
